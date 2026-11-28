@@ -81,7 +81,8 @@ footer b{font-weight:600;color:var(--deep)}
   var M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function p(s){ var a = s.split('-'); return new Date(+a[0], +a[1]-1, +a[2]); }
   var el = document.getElementById('dates');
-  (window.BUILDS || []).forEach(function(b){
+  var today = new Date(); today.setHours(0,0,0,0);
+  (window.BUILDS || []).filter(function(b){ return p(b.end || b.date) >= today; }).forEach(function(b){
     var d = p(b.date), label = M[d.getMonth()] + ' ' + d.getDate();
     if (b.end) { var e = p(b.end); label += ' to ' + e.getDate(); }
     var row = document.createElement('div');
