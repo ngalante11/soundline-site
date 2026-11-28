@@ -88,7 +88,7 @@ const CARDS = {
     pillar: 'belonging',
     head: ['Doing fine.', 'And that’s all.'],
     foot: ['Good grades, no spark. Middle school goes fast.',
-           'Information night January 14.'],
+           'Ask for a call on our site.'],
   },
   p3: {
     track: 'public',
@@ -280,6 +280,8 @@ const CARDS = {
     foot: ['What Soundline is. What a day looks like.',
            'Free and open to all.'],
   },
+  // No information night is planned for January 14 (28 Nov), so this card is
+  // unscheduled. It stays until there is a real date to redraw it for.
   s4jan: {
     track: 'shared',
     pillar: 'event',
@@ -324,8 +326,8 @@ const SCHEDULE = {
     ['2026-12-09', 'mirror',    'f3'],
     ['2026-12-11', 'place',     'h7'],
   ]},
-  4: { window: 'Jan 2 – Jan 14 · the switch window', slots: [
-    ['2027-01-03', 'ask',       's4jan'],
+  4: { window: 'Jan 4 – Jan 13 · the switch window', slots: [
+    // Jan 3 'ask' slot left empty: no January date is set.
     ['2027-01-04', 'mechanism', 'p5'],
     ['2027-01-06', 'mirror',    'p1v2'],
     ['2027-01-08', 'place',     'n3'],
