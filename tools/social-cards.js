@@ -270,16 +270,15 @@ const CARDS = {
     foot: ['$500 holds a seat. An independent agent keeps it.',
            'You get all of it back until we sign a lease.'],
   },
-  // December 12 is no longer an evening. It is a Saturday build from 10:00 to
-  // noon, and the information session is its last half hour (build/builds.js).
-  // The card says so: "Information night" would send a family to the wrong
-  // half of the day.
+  // Nothing is planned for December 12 (28 Nov). This card ran once, on
+  // November 22, and is kept as the record of what was posted; it is not
+  // scheduled again. A card for the next real date gets its own id.
   s4dec: {
     track: 'shared',
     pillar: 'event',
-    head: ['Saturday, December 12.', 'Kids build.', 'Parents ask anything.'],
-    foot: ['Free. Ages 10 to 13. 10:00 to noon.',
-           'The last half hour is for parents.'],
+    head: ['Information night,', 'December 12.'],
+    foot: ['What Soundline is. What a day looks like.',
+           'Free and open to all.'],
   },
   s4jan: {
     track: 'shared',
@@ -320,7 +319,7 @@ const SCHEDULE = {
   3: { window: 'Dec 1 – Dec 12 · report card', slots: [
     ['2026-12-02', 'mirror',    'p7'],
     ['2026-12-04', 'place',     's3'],
-    ['2026-12-06', 'ask',       's4dec'],
+    // Dec 6 'ask' slot left empty: there is no December date to ask anyone to.
     ['2026-12-07', 'mechanism', 'b2'],
     ['2026-12-09', 'mirror',    'f3'],
     ['2026-12-11', 'place',     'h7'],
