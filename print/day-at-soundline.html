@@ -1,0 +1,344 @@
+<!doctype html>
+<!--
+  Source for "A Day at Soundline", the twelve-page letter-size booklet.
+
+  Print: node tools/day-booklet.js -> print/Soundline-A-Day-at-Soundline-12pp.pdf               (letter, pages in order)
+                                      print/Soundline-A-Day-at-Soundline-12pp-with-bleed.pdf    (8.75 x 11.25 in, 1/8 in bleed)
+                                      print/Soundline-A-Day-at-Soundline-12pp-TABLOID-FOLD.pdf  (three tabloid sheets, fold and staple)
+
+  This is a rebuild. The booklet was first made outside this repository and only its PDF
+  survived, so the layout here is redrawn from that PDF: same twelve pages, same pictures,
+  same type. The words are brought up to the site's plain language and its current facts
+  (28 Nov 2026): North Shore, ten to twelve in a grade, today's prices, the call as the
+  first step. Page 8 was "Six arts"; the site no longer describes six art cycles, so it now
+  carries the six things a student learns, in the same six-row layout.
+  The pictures of students are illustrations and are credited as illustrations.
+  ?bleed=1 adds an eighth of an inch on every side for a print shop.
+-->
+<html lang="en"><head><meta charset="utf-8">
+<title>A day at Soundline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="day.css">
+<style>
+:root{--b:0in}
+html.bleed{--b:.125in}
+body{background:var(--paper);counter-reset:sheet;font-size:13.5px;line-height:1.52;width:calc(8.5in + 2*var(--b))}
+.page{width:calc(8.5in + 2*var(--b));height:calc(11in + 2*var(--b));
+  padding:calc(.66in + var(--b)) calc(.66in + var(--b)) calc(.42in + var(--b));
+  display:flex;flex-direction:column;position:relative;overflow:hidden;background:var(--paper);
+  page-break-after:always;break-after:page;counter-increment:sheet}
+.page:last-child{page-break-after:auto;break-after:auto}
+.pg::after{content:counter(sheet)}
+.eyebrow{font-weight:600;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--channel)}
+h1{font-family:var(--shout);font-weight:800;font-size:47px;line-height:.98;letter-spacing:-.045em;margin-top:.24in}
+h3{font-family:var(--shout);font-weight:800;font-size:19px;line-height:1.1;letter-spacing:-.03em}
+.lede{font-family:var(--reassure);font-style:italic;font-size:19.5px;line-height:1.33;color:var(--channel);margin-top:.2in;max-width:5.6in}
+.hr{border-top:1px solid var(--rule);margin:.26in 0 0}
+p{margin:0}
+.body p{margin-top:.15in}
+.body b{font-weight:600}
+.foot{margin-top:auto;padding-top:.2in;display:flex;justify-content:space-between;align-items:baseline;
+  font-size:7.6px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+/* an entry under a hairline, with or without a large numeral */
+.row{display:grid;grid-template-columns:1.3in 1fr;gap:0 .1in;padding:.2in 0 .19in;border-top:1px solid var(--rule)}
+.row .t{font-family:var(--shout);font-weight:800;font-size:32px;line-height:1;letter-spacing:-.045em;color:var(--channel)}
+.row p,.item p{color:var(--dim);margin-top:.07in;max-width:5.1in}
+.row .tag{font-family:var(--reassure);font-style:italic;font-size:11.5px;color:var(--channel);margin-top:.06in}
+.item{padding:.19in 0 .18in;border-top:1px solid var(--rule)}
+.callout{background:var(--deep);color:var(--paper);border-radius:.13in;padding:.22in .24in}
+.callout .eyebrow{color:var(--glow)}
+.callout p{font-size:12.4px;line-height:1.58;color:var(--lite);margin-top:.09in}
+/* pages with few entries get the room the original gave them */
+.roomy .row{padding:.3in 0 .29in}
+.roomy .row .t{font-size:37px}
+.roomy .row h3{font-size:22px}
+.roomy .row p{font-size:15px;line-height:1.55;margin-top:.09in;max-width:5.3in}
+.roomy .row .tag{font-size:13px;margin-top:.08in}
+.roomy .callout p{font-size:13.6px}
+.roomy .item{padding:.24in 0 .23in}
+.roomy .item h3{font-size:21px}
+.roomy .item p{font-size:14.6px;line-height:1.55;margin-top:.08in;max-width:5.6in}
+.roomy .six>div{padding:.21in 0}
+.roomy .six h3{font-size:21px}
+.roomy .six .it{font-size:16px}
+.roomy .six p{font-size:13px;margin-top:.04in}
+.roomy .week>div{padding:.16in 0}
+.roomy .week span{font-size:14.2px}
+.roomy .week .d{font-size:8.4px}
+.roomy .people p{font-size:12.4px}
+.roomy .people h3{font-size:17px}
+/* cover and picture pages */
+.dark{background:var(--deep);color:var(--paper);padding:0}
+.dark .img{position:absolute;inset:0;background-size:cover}
+.dark .img::after{content:"";position:absolute;inset:0}
+.dark .in{position:relative;flex:1;display:flex;flex-direction:column;padding:calc(.66in + var(--b)) calc(.66in + var(--b)) calc(.42in + var(--b))}
+.cover .img{background-image:url(img/shoreline.jpg);background-position:center 30%;bottom:40%}
+.cover .img::after{background:linear-gradient(to bottom,rgba(18,34,43,.45) 0%,rgba(18,34,43,.05) 22%,rgba(18,34,43,.15) 60%,rgba(18,34,43,.86) 88%,#12222B 100%)}
+.cover .lockup{font-size:19px}
+.cover h1{font-size:92px;line-height:.93;margin-top:auto}
+.cover .it{font-size:23px;line-height:1.34;color:var(--glow);margin-top:.26in;max-width:5.4in}
+.cover .foot{border-top:1px solid rgba(247,245,240,.3);padding-top:.15in;margin-top:.62in;color:var(--lite)}
+.cover .foot .it{font-size:14px;letter-spacing:0;text-transform:none;color:var(--beacon);margin:0}
+.pic .img::after{background:linear-gradient(to bottom,rgba(18,34,43,0) 46%,rgba(18,34,43,.55) 68%,rgba(18,34,43,.95) 90%,#12222B 100%)}
+.pic .cap{margin-top:auto;font-family:var(--reassure);font-style:italic;font-size:25px;line-height:1.3;max-width:5.7in}
+.pic .credit{font-size:9px;color:var(--lite);margin-top:.14in;letter-spacing:.02em}
+.pic .foot{color:var(--lite);margin-top:.34in}
+/* the chart down the edge of page 2 */
+.chart{position:absolute;right:0;top:0;width:calc(3.36in + var(--b));height:calc(9.2in + var(--b));background:url(img/chart-tall.jpg) center top/cover;border-left:1px solid var(--rule)}
+.chart::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.6in;background:linear-gradient(to bottom,rgba(247,245,240,0),var(--paper))}
+.chartcap{position:absolute;right:calc(.3in + var(--b));top:calc(8.5in + var(--b));width:2.84in;font-size:9.6px;line-height:1.5;color:var(--dim)}
+.chartcap b{display:block;font-size:8.4px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--channel);margin-bottom:.04in}
+.narrow{max-width:3.72in}
+/* the day as a bar, drawn to the clock */
+.bar{display:grid;grid-template-columns:120fr 30fr 40fr 155fr 45fr 150fr;border:1px solid var(--deep);border-radius:.07in;overflow:hidden;margin-top:.1in}
+.bar span{font-size:8.6px;font-weight:600;padding:.1in 0;text-align:center;white-space:nowrap;overflow:hidden}
+.bar span:nth-child(1){background:var(--sky)}.bar span:nth-child(2){background:var(--glow)}.bar span:nth-child(3){background:var(--paper)}
+.bar span:nth-child(4){background:var(--channel);color:var(--paper)}.bar span:nth-child(5){background:var(--beacon)}
+.bar span:nth-child(6){background:var(--paper);border-left:1px dashed var(--deep)}
+.ticks{display:grid;grid-template-columns:120fr 30fr 40fr 155fr 45fr 150fr;font-size:8.4px;color:var(--dim);margin-top:.05in}
+.ticks span:last-child{display:flex;justify-content:space-between}
+.note{display:grid;grid-template-columns:auto 1fr;gap:.16in;align-items:center;border-top:1px solid var(--rule);padding-top:.2in;margin-top:.1in;font-size:11.5px;color:var(--dim)}
+.note img{width:.62in;height:.62in;display:block}
+.note b{font-weight:600;color:var(--deep)}
+/* six rows */
+.six>div{display:grid;grid-template-columns:2.2in 1fr;gap:0 .1in;padding:.19in 0;border-top:1px solid var(--rule)}
+.six>div:last-child{border-bottom:1px solid var(--rule)}
+.six h3{font-size:20px}
+.six .n{font-size:8.2px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--channel);margin-top:.05in}
+.six .it{font-size:15px;color:var(--channel)}
+.six p{font-size:12px;color:var(--dim);margin-top:.03in}
+/* the week */
+.week>div{display:grid;grid-template-columns:1.3in 1fr;gap:0 .1in;padding:.125in 0;border-top:1px solid var(--rule)}
+.week .d{font-size:8.2px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--channel);padding-top:.04in}
+.week b{font-family:var(--shout);font-weight:800;font-size:14.5px;letter-spacing:-.02em}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:.2in .4in;margin-top:.14in}
+.people .role{font-size:8px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--channel)}
+.people h3{font-size:16px;margin-top:.02in}
+.people p{font-size:11.6px;line-height:1.5;color:var(--dim);margin-top:.04in}
+/* cost */
+.huge{font-family:var(--shout);font-weight:800;font-size:118px;line-height:.9;letter-spacing:-.055em;margin-top:.24in}
+table{width:100%;border-collapse:collapse;margin-top:.36in}
+th{font-size:8.4px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--channel);text-align:left;padding:0 0 .1in;border-bottom:1.5px solid var(--deep)}
+td{padding:.16in .1in .16in 0;border-bottom:1px solid var(--rule);vertical-align:top;font-size:11.4px;color:var(--dim)}
+td b{display:block;font-family:var(--shout);font-weight:800;font-size:16px;letter-spacing:-.02em;color:var(--deep)}
+td b i{font-family:var(--read);font-style:normal;font-weight:400;font-size:13.5px;letter-spacing:0}
+.notes p{font-size:12px;line-height:1.55;color:var(--dim);margin-top:.11in;max-width:6.3in}
+.notes b{font-weight:600;color:var(--deep)}
+/* the call, and the questions */
+.ask{display:grid;grid-template-columns:1fr auto;gap:.3in;align-items:center;margin-top:.26in}
+.ask h3{font-size:24px;color:var(--paper);margin-top:.07in}
+.ask .u{font-size:10.5px;color:var(--lite);display:block;margin-top:.12in}
+.ask img{width:1.18in;height:1.18in;display:block;background:var(--paper);padding:.07in;border-radius:.1in}
+.qa{margin-top:.12in}
+.qa>div{border-top:1px solid var(--rule);padding:.105in 0}
+.qa b{display:block;font-weight:600;font-size:12.4px}
+.qa p{font-size:11.6px;color:var(--dim);margin-top:.03in;max-width:6.6in}
+/* the last page */
+.last::before{content:"";position:absolute;inset:0;background:url(img/chart-wide.jpg) center bottom/cover;opacity:.16}
+.last>*{position:relative}
+.lines{flex:1;margin-top:.3in;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(.34in - 1px),var(--rule) calc(.34in - 1px),var(--rule) .34in);max-height:6.8in}
+.end{display:flex;justify-content:space-between;align-items:center;border-top:1.5px solid var(--deep);margin-top:auto;padding-top:.14in;font-size:9.4px;color:var(--dim)}
+.end .lockup{font-size:12.5px;color:var(--deep)}
+.end .it{font-size:13.5px;color:var(--channel)}
+</style></head><body>
+<script>if (new URLSearchParams(location.search).get('bleed')) document.documentElement.className = 'bleed';</script>
+
+<!-- 1 cover -->
+<section class="page dark cover">
+  <div class="img"></div>
+  <div class="in">
+    <div class="lockup"><svg viewBox="0 0 160 160" aria-hidden="true"><path d="M80 24 L88 56 L120 64 L88 72 L80 104 L72 72 L40 64 L72 56 Z" fill="#F2C14E" stroke="#F7F5F0" stroke-width="7" stroke-linejoin="round"/><path d="M44 24 L52 32 M116 24 L108 32 M80 6 V12" stroke="#F7F5F0" stroke-width="6" stroke-linecap="round"/><path d="M12 122 H148" stroke="#F7F5F0" stroke-width="9" stroke-linecap="round"/><path d="M14 144 C28 134, 40 154, 54 144 S80 134, 94 144 S120 154, 134 144 L146 136" stroke="#7FE0C9" stroke-width="8" stroke-linecap="round" fill="none"/></svg><div><b>Soundline</b><small>School · North Shore, Long Island</small></div></div>
+    <h1>A day at<br><span class="gold">Soundline.</span></h1>
+    <p class="it">Two hours of math, reading and writing. Then classes, labs and real projects. Every adult knows your kid.</p>
+    <div class="foot"><span>Grades 6–8 · Opening September 2027</span><span class="it">Depth with direction.</span></div>
+  </div>
+</section>
+
+<!-- 2 why, with the chart -->
+<section class="page">
+  <div class="chart"></div>
+  <p class="chartcap"><b>The Sound off Mount Sinai</b>Every number is a sounding, taken by hand with a lead line. U.S. Coast and Geodetic Survey, 1941.</p>
+  <div class="narrow">
+    <p class="eyebrow">Why Soundline</p>
+    <h1>Every child has a soundline.</h1>
+    <p class="lede">Middle school goes fast. Your child might be bored, waiting for everyone else. Or behind, and nobody noticed. Or doing fine, and that’s all.</p>
+    <div class="hr"></div>
+    <div class="body">
+      <p>Before sonar, sailors dropped a sounding line over the side of the boat. It was a rope with a lead weight on the end, and it told them how deep the water was before they picked a direction.</p>
+      <p>We do the same with your child. First we find out where they really are in each subject, and what they love. Then we pick a direction together.</p>
+      <p>Every morning there are two hours of math, reading and writing, at your child’s own level. A kid who is ahead moves ahead. A kid who is behind gets caught up.</p>
+      <p>The rest of the day is classes, labs and real projects. Every six weeks your child adds real work to a folder. By eighth grade the folder shows what they can do.</p>
+    </div>
+  </div>
+  <div class="foot"><span>A day at Soundline</span><span class="pg"></span></div>
+</section>
+
+<!-- 3 what the day is built on -->
+<section class="page roomy">
+  <p class="eyebrow">What the day is built on</p>
+  <div style="margin-top:.24in">
+    <div class="item"><h3>Each child works at their own level.</h3><p>A student moves to the next skill when they can show a guide they have it, not when the calendar says so. A guide is our word for a teacher. Math, reading and writing are hands-on, at a table with a guide. The only screen in the morning is the guide’s.</p></div>
+    <div class="item"><h3>Projects are made for real people.</h3><p>Science lab is written up before they leave the room. Each six-week project is made for a real person in town. The arts end with something performed.</p></div>
+    <div class="item"><h3>Big work is explained out loud.</h3><p>No slides. A student, their work, and adults who ask questions. Every six weeks.</p></div>
+    <div class="item"><h3>Every adult knows your child.</h3><p>There are ten to twelve students in a grade. One adult stays with your child for all three years, and every adult in the building knows every student by name.</p></div>
+    <div class="item" style="border-bottom:1px solid var(--rule)"><h3>You will see how much they grew.</h3><p>Every student takes a test called NWEA MAP in fall, winter and spring. Your child’s score comes home to you. We publish how much the whole school grew, counting every student. No child’s score is public.</p></div>
+  </div>
+  <p class="eyebrow" style="margin-top:.42in">8:30 to 3:00, and to 5:30 if you need it</p>
+  <div class="bar"><span>Math, reading, writing</span><span></span><span>Lunch</span><span>Science lab and projects</span><span>The arts</span><span>After school</span></div>
+  <div class="ticks"><span>8:30</span><span>10:30</span><span>11:00</span><span>11:40</span><span>2:15</span><span><i style="font-style:normal">3:00</i><i style="font-style:normal">5:30</i></span></div>
+  <p style="font-size:10.5px;color:var(--dim);margin-top:.1in">At 10:30 the whole school sits down together for half an hour, with one real problem from town.</p>
+  <div class="foot"><span>A day at Soundline</span><span class="pg"></span></div>
+</section>
+
+<!-- 4 picture: practice -->
+<section class="page dark pic">
+  <div class="img" style="background-image:url(img/student-writing.jpg);background-position:58% center"></div>
+  <div class="in">
+    <p class="cap">9:50. Reading and writing. Today they read about how ice carved Long Island Sound, then write two paragraphs. One has to make an argument.</p>
+    <p class="credit">Reading and writing · Illustration. Our first students arrive in September 2027.</p>
+    <div class="foot"><span>A day at Soundline</span><span class="pg"></span></div>
+  </div>
+</section>
+
+<!-- 5 Tuesday morning -->
+<section class="page roomy">
+  <p class="eyebrow">One seventh grader’s Tuesday · Morning</p>
+  <p class="lede" style="margin-top:.12in">Six moments from a Tuesday in September 2027, the way we plan to run it. There is no name, because our first students have not arrived yet.</p>
+  <div style="margin-top:.28in">
+    <div class="row"><div class="t">8:45</div><div><h3>Fifteen minutes with their guide.</h3><p>Ten to twelve students meet with the guide who stays with them for three years. Each sets a goal for the day. Today’s: pass the check on proportions, and draft a question for science lab.</p><p class="tag">Know what they are good at</p></div></div>
+    <div class="row"><div class="t">9:00</div><div><h3>Math, at their own level.</h3><p>A student moves to the next skill when they can show a guide they have it. Across the table, a sixth grader is working on a skill this student passed in week one. Beside them, an eighth grader is on one they will reach by winter.</p><p class="tag">Learn something hard</p></div></div>
+    <div class="row" style="border-bottom:1px solid var(--rule)"><div class="t">10:30</div><div><h3>Everyone together. Today, math.</h3><p>Every morning the whole school sits down with one real problem from town and talks it through. We call it seminar. One student proves why a shortcut works. This student finds the case where it doesn’t, on the fourth try.</p><p class="tag">Stand up and explain it</p></div></div>
+  </div>
+  <div class="callout" style="margin-top:.36in">
+    <p class="eyebrow">When a student is stuck</p>
+    <p>A guide sits with them every morning, knows exactly what they can’t do yet, and works on it with them. Nobody is moved on before they have it, and nobody waits once they do. A kid who is behind gets caught up. A kid who is ahead moves ahead.</p>
+  </div>
+  <div class="foot"><span>A day at Soundline</span><span class="pg"></span></div>
+</section>
+
+<!-- 6 Tuesday afternoon -->
+<section class="page roomy">
+  <p class="eyebrow">One seventh grader’s Tuesday · Afternoon</p>
+  <div style="margin-top:.28in">
+    <div class="row"><div class="t">11:40</div><div><h3>Science lab: building a depth sensor.</h3><p>They are building a sensor on a line that measures how deep a tank of water is. Today they test it, and the graph bends where it shouldn’t. On Friday they explain why, out loud.</p><p class="tag">Think it through in writing</p></div></div>
+    <div class="row"><div class="t">1:15</div><div><h3>The six-week project.</h3><p>We call it a Quest. This is week three of six. The children’s librarian asked for an exhibit on how sound travels through water. The group has a plan, forty dollars, and a speaker that won’t stay sealed. A guide is in the room and does not fix it for them.</p><p class="tag">Do something for their town</p></div></div>
+    <div class="row" style="border-bottom:1px solid var(--rule)"><div class="t">2:15</div><div><h3>The school band.</h3><p>Everyone plays something. Nobody has to be good yet. This student has the bass part.</p><p class="tag">Make something new</p></div></div>
+  </div>
+  <div style="flex:1"></div>
+  <div class="note"><img src="qr/sample-day.html-booklet.svg" alt="QR code"><p><b>The whole Tuesday, hour by hour,</b> from the door at 8:30 to pickup, is on the website.<br>soundlineschool.com/sample-day.html</p></div>
+  <div class="foot"><span>A day at Soundline</span><span class="pg"></span></div>
+</section>
+
+<!-- 7 picture: making -->
+<section class="page dark pic">
+  <div class="img" style="background-image:url(img/student-painting.jpg);background-position:62% center"></div>
+  <div class="in">
+    <p class="cap">1:15. Week three of the project. One student paints the panel for the exhibit: waves, rolling out across the Sound.</p>
+    <p class="credit">The six-week project · Illustration. Our first students arrive in September 2027.</p>
+    <div class="foot"><span>A day at Soundline</span><span class="pg"></span></div>
+  </div>
+</section>
+
+<!-- 8 what students learn -->
+<section class="page roomy">
+  <p class="eyebrow">What students learn</p>
+  <h1 style="max-width:6.6in">Six things you can watch them do.</h1>
+  <p style="margin-top:.2in;max-width:5.9in">Nobody knows what work will look like when your child is thirty, so we teach what will matter no matter what. By the end of eighth grade, a Soundline student can do six things.</p>
+  <div class="six" style="margin-top:.3in">
+    <div><div><h3>Learn something hard</h3><p class="n">One</p></div><div><p class="it">and show they really know it</p><p>Not just that they sat through it.</p></div></div>
+    <div><div><h3>Make something new</h3><p class="n">Two</p></div><div><p class="it">finished, on a deadline</p><p>A video game, a robot, a short film, a song, for a real person in town.</p></div></div>
+    <div><div><h3>Think it through in writing</h3><p class="n">Three</p></div><div><p class="it">every day</p><p>Clear writing is clear thinking.</p></div></div>
+    <div><div><h3>Stand up and explain it</h3><p class="n">Four</p></div><div><p class="it">every six weeks</p><p>In front of adults who ask questions. No slides.</p></div></div>
+    <div><div><h3>Do something for their town</h3><p class="n">Five</p></div><div><p class="it">one project a year</p><p>It is for the community they live in.</p></div></div>
+    <div><div><h3>Know what they are good at</h3><p class="n">Six</p></div><div><p class="it">and have the proof</p><p>A folder of real work that shows it.</p></div></div>
+  </div>
+  <p class="it" style="font-size:15px;color:var(--channel);margin-top:.26in">On Fridays at 2:00 students present their work and something is performed. Families are welcome.</p>
+  <div class="foot"><span>A day at Soundline</span><span class="pg"></span></div>
+</section>
+
+<!-- 9 the week, the people -->
+<section class="page roomy">
+  <p class="eyebrow">The week</p>
+  <p class="lede" style="margin-top:.12in">The schedule is the same every week, so the work can change.</p>
+  <div class="week" style="margin-top:.24in">
+    <div><span class="d">Every day</span><span><b>The whole school, together.</b> At 10:30 everyone sits down with one real problem from town and talks it through.</span></div>
+    <div><span class="d">Monday</span><span><b>The plan.</b> Each student sets one goal and one plan for the week.</span></div>
+    <div><span class="d">Tuesday</span><span><b>Science lab, then projects.</b> Ninety minutes of hands-on science, written up before they leave the lab. Then everyone works on their project.</span></div>
+    <div><span class="d">Wednesday</span><span><b>Books.</b> The long discussion of the week: a novel, a question, and a paragraph. Every discussion ends in writing.</span></div>
+    <div><span class="d">Thursday</span><span><b>Apprenticeships.</b> Seventh and eighth graders work alongside an adult who does a job for a living. Sixth graders work on their project.</span></div>
+    <div><span class="d">Friday</span><span><b>One big build, then the show.</b> The whole school builds one thing together. At 2:00 students present their work and something is performed. Families are welcome.</span></div>
+    <div style="border-bottom:1px solid var(--rule)"><span class="d">After school</span><span>3:00 to 5:30, if you need it. A lesson at 3:15, then a homework desk until 5:30.</span></div>
+  </div>
+  <p class="eyebrow" style="margin-top:.4in">Who’s starting it</p>
+  <div class="people">
+    <div><p class="role">Founder</p><h3>Nicole Galante, Ph.D.</h3><p>An educator for over twenty years. She started as a classroom teacher, coached teachers in New York City schools, and led the state team that wrote New York’s framework for remote and hybrid teaching.</p></div>
+    <div><p class="role">Lead guide</p><h3>Adam King</h3><p>A musician and teacher. He designs and runs music and STEAM programs for libraries across Long Island and teaches private lessons. He’ll know your child by Wednesday.</p></div>
+    <div><p class="role">Operations</p><h3>Gina Dimichino</h3><p>For more than thirty-five years she has taught dance to North Shore kids, many of them right at this age, and she has run businesses here her whole life.</p></div>
+    <div><p class="role">Academic systems</p><h3>Izzy Galante</h3><p>Designs how the school teaches: what comes first, how we know a child is ready to move on, and how we know it worked. Teaches a live class every week.</p></div>
+  </div>
+  <div class="foot"><span>A day at Soundline</span><span class="pg"></span></div>
+</section>
+
+<!-- 10 cost -->
+<section class="page">
+  <p class="eyebrow">What it costs, 2027–28</p>
+  <div class="huge">$1,350</div>
+  <p class="lede">a month, for Founding Families. Twelve payments. The School, five days a week.</p>
+  <table>
+    <tr><th style="width:44%"></th><th>Founding Families</th><th>Regular price</th></tr>
+    <tr><td><b>The School</b>Five days a week, 8:30 to 3:00</td><td><b>$1,350 <i>a month</i></b>$16,200 a year</td><td><b>$1,500 <i>a month</i></b>$18,000 a year</td></tr>
+    <tr><td><b>The Collaborative</b>Three days a week, for homeschooling families</td><td><b>$810 <i>a month</i></b>$9,720 a year</td><td><b>$900 <i>a month</i></b>$10,800 a year</td></tr>
+  </table>
+  <div class="notes" style="margin-top:.2in">
+    <p><b>Founding Families are the first families to join.</b> They pay 10% less and keep that price for as long as their child is enrolled, through twelfth grade.</p>
+    <p><b>There are no extra fees.</b> No materials fee and no application fee. The second child is 10% off. Pay for the whole year by March 1 and take another 3% off.</p>
+    <p><b>After school is priced separately.</b> 3:00 to 5:30 is $330 a month, or $297 for Founding Families, and you pay only if you use it.</p>
+  </div>
+  <div class="callout" style="margin-top:.34in">
+    <p class="eyebrow">What you pay, and when</p>
+    <p><b style="color:var(--beacon);font-weight:600">$500 holds a seat.</b> It is kept by an independent escrow agent, not by us. You get all of it back, for any reason, until the day we sign a lease.</p>
+    <p><b style="color:var(--beacon);font-weight:600">$2,500 is your deposit.</b> It is due when you sign the enrollment contract, and your $500 counts toward it. You will know the school’s address before we ask for it.</p>
+    <p><b style="color:var(--beacon);font-weight:600">Then twelve monthly payments.</b> Your deposit counts toward tuition. If the school doesn’t open, your money comes back.</p>
+  </div>
+  <p style="font-size:10.5px;color:var(--dim);margin-top:.16in">The current prices are always at soundlineschool.com/cost.html</p>
+  <div class="foot"><span>A day at Soundline</span><span class="pg"></span></div>
+</section>
+
+<!-- 11 how to start -->
+<section class="page">
+  <p class="eyebrow">Founding Families</p>
+  <h1>Be one of our first families.</h1>
+  <p style="margin-top:.2in;max-width:6in">We are signing up our first families now. Each grade has ten to twelve seats, and they fill in the order families reserve. Founding Families get the price on the previous page, kept through twelfth grade, and a seat on the Family Council.</p>
+  <div class="callout ask">
+    <div>
+      <p class="eyebrow">The first step</p>
+      <h3>Ask for a call.</h3>
+      <p>Twenty minutes on the phone about your child. You talk first. Then we say straight whether what we are building is right for them. There is nothing to decide on the call.</p>
+      <span class="u">soundlineschool.com/talk · hello@soundlineschool.com</span>
+    </div>
+    <img src="qr/talk-booklet.svg" alt="QR code">
+  </div>
+  <p class="eyebrow" style="margin-top:.3in">Six questions families ask</p>
+  <div class="qa">
+    <div><b>How many students?</b><p>Ten to twelve in a grade. Students work at their own level across the school. Three grades to start, adding one a year through twelfth.</p></div>
+    <div><b>What about high school?</b><p>Ninth grade opens here in September 2028. Your child can stay, or move on with a folder of real work that shows what they can do.</p></div>
+    <div><b>Is it approved by New York?</b><p>New York does not license private schools. A private school registers with the state, and the local district reviews what it teaches. We do both. We are not accredited yet. We start that once we are open.</p></div>
+    <div><b>Busing and IEP services?</b><p>Most likely, yes to both. You ask your own district for busing by April 1, and for services by June 1. We send you the requests already filled in.</p></div>
+    <div><b>Where will the school be?</b><p>On Long Island’s North Shore, most likely in Port Jefferson Station. We announce the address the day we sign the lease.</p></div>
+    <div style="border-bottom:1px solid var(--rule)"><b>We homeschool. Can we join?</b><p>Yes, three days a week: Monday and Wednesday, 9:15 to 12:30, and Friday, 9:15 to 2:45. Every child who takes classes here has to meet New York’s school immunization requirements.</p></div>
+  </div>
+  <p style="font-size:10.5px;color:var(--dim);margin-top:.18in">The rest of the answers, and the studies behind the day, are at soundlineschool.com.</p>
+  <div class="foot"><span>A day at Soundline</span><span class="pg"></span></div>
+</section>
+
+<!-- 12 notes -->
+<section class="page last">
+  <p class="eyebrow">Notes</p>
+  <p class="lede" style="margin-top:.12in">Questions to ask us, and what your child would want in a day like this.</p>
+  <div class="lines"></div>
+  <div class="end"><div class="lockup"><svg viewBox="0 0 160 160" aria-hidden="true"><path d="M80 24 L88 56 L120 64 L88 72 L80 104 L72 72 L40 64 L72 56 Z" fill="#F2C14E" stroke="#12222B" stroke-width="7" stroke-linejoin="round"/><path d="M44 24 L52 32 M116 24 L108 32 M80 6 V12" stroke="#12222B" stroke-width="6" stroke-linecap="round"/><path d="M12 122 H148" stroke="#12222B" stroke-width="9" stroke-linecap="round"/><path d="M14 144 C28 134, 40 154, 54 144 S80 134, 94 144 S120 154, 134 144 L146 136" stroke="#7FE0C9" stroke-width="8" stroke-linecap="round" fill="none"/></svg><div><b>Soundline</b></div></div><span class="it">Depth with direction.</span><span>soundlineschool.com · hello@soundlineschool.com</span></div>
+  <div class="foot"><span>A day at Soundline</span><span class="pg"></span></div>
+</section>
+
+</body></html>
