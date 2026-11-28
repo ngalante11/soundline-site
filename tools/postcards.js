@@ -4,7 +4,8 @@
 //                                          print/Soundline-Postcard-2up.pdf (letter, two cards a sheet, duplex, flip on the long edge)
 //   node tools/postcards.js orthodontist → the same pair in print/postcards/, QR tagged for that wall
 //
-// Make a new tag's code first with `python3 tools/qr.py <tag>`.
+// The code on the card points at the call page. Make a new tag's code first with
+// `python3 tools/qr.py --path /talk/ <tag>`.
 
 const { chromium } = require('playwright');
 const fs = require('fs');
@@ -17,7 +18,7 @@ const ROOT = path.join(__dirname, '..');
   const page = await browser.newPage({ viewport: { width: 816, height: 1056 } });
   fs.mkdirSync(path.join(ROOT, 'print/postcards'), { recursive: true });
   for (const tag of (tags.length ? tags : ['postcard'])) {
-    if (!fs.existsSync(path.join(ROOT, 'print/qr', tag + '.svg'))) throw new Error(`no QR code for "${tag}": run python3 tools/qr.py ${tag}`);
+    if (!fs.existsSync(path.join(ROOT, 'print/qr', 'talk-' + tag + '.svg'))) throw new Error(`no QR code for "${tag}": run python3 tools/qr.py --path /talk/ ${tag}`);
     const dir = tag === 'postcard' ? 'print' : 'print/postcards';
     const suffix = tag === 'postcard' ? '' : '-' + tag;
     const jobs = [

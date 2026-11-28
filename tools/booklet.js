@@ -5,7 +5,7 @@
 //                            print/Soundline-Booklet-Imposed.pdf  (two letter sheets, two pages a side: print at home,
 //                                                                   double-sided, landscape, flip on the SHORT edge, fold)
 //
-// Source: print/booklet.html. Dates come from build/builds.js. Refuses to print a page that overflows.
+// Source: print/booklet.html, the family packet cut down to eight small pages. Refuses to print a page that overflows.
 
 const { chromium } = require('playwright');
 const { execFileSync } = require('child_process');
