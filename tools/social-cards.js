@@ -270,6 +270,9 @@ const CARDS = {
     foot: ['$500 holds a seat. An independent agent keeps it.',
            'You get all of it back until we sign a lease.'],
   },
+  // Nothing is planned for December 12 (28 Nov). This card ran once, on
+  // November 22, and is kept as the record of what was posted; it is not
+  // scheduled again. A card for the next real date gets its own id.
   s4dec: {
     track: 'shared',
     pillar: 'event',
@@ -316,7 +319,7 @@ const SCHEDULE = {
   3: { window: 'Dec 1 – Dec 12 · report card', slots: [
     ['2026-12-02', 'mirror',    'p7'],
     ['2026-12-04', 'place',     's3'],
-    ['2026-12-06', 'ask',       's4dec'],
+    // Dec 6 'ask' slot left empty: there is no December date to ask anyone to.
     ['2026-12-07', 'mechanism', 'b2'],
     ['2026-12-09', 'mirror',    'f3'],
     ['2026-12-11', 'place',     'h7'],
