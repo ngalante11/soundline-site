@@ -5,20 +5,17 @@
                                                 print/Soundline-Postcard-2up.pdf (letter, two cards a sheet, duplex, flip on the long edge)
          node tools/postcards.js orthodontist -> the same pair in print/postcards/, QR tagged for that wall
   ?tag=<name> picks print/qr/talk-<name>.svg (the call page); ?sheet=2up lays two cards on a letter page.
-  Style and wording follow the family packet (print/packet.html). Facts must match the site.
-  There are no dated events on this card: the one thing it asks for is a call.
+  The look is "A Day at Soundline" (day.css): the shoreline photograph fading into the deep
+  ground on the front, the five bars and colour-dashed lines on the back. The wording is the
+  site's plain language and every fact must match the site. No dated events: it asks for a call.
 -->
 <html lang="en"><head><meta charset="utf-8">
 <title>Soundline School — postcard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="day.css">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--deep:#12222B;--channel:#1B4B6E;--paper:#F7F5F0;--beacon:#F2C14E;--glow:#7FE0C9;--tint:#F6E7CB;
-  --dim:rgba(18,34,43,.74);--rule:rgba(18,34,43,.15);
-  --shout:'Bricolage Grotesque',Arial,sans-serif;--read:'Instrument Sans',Arial,sans-serif;--reassure:'Newsreader',Georgia,serif}
-html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{font-family:var(--read);color:var(--deep);background:#fff}
+body{background:#fff}
 /* one card per page */
 body.single{width:6in}
 body.single .sheet{width:6in;height:4in;page-break-after:always;break-after:page;overflow:hidden}
@@ -30,37 +27,39 @@ body.twoup .sheet:last-child{page-break-after:auto;break-after:auto}
 body.twoup .card{outline:.5px solid rgba(18,34,43,.25)}
 .card{width:6in;height:4in;position:relative;overflow:hidden;display:flex;flex-direction:column}
 
-.front{background:var(--deep);color:var(--paper);padding:.3in .36in .26in}
-.front .wm{font-family:var(--shout);font-weight:800;font-size:15px;letter-spacing:.01em;text-transform:uppercase;line-height:1}
-.front .where{font-size:6.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(247,245,240,.6);margin-top:3px}
-.front .kicker{font-size:8.5px;color:var(--glow);margin-top:.5in}
-.front h1{font-family:var(--shout);font-weight:800;letter-spacing:-.045em;line-height:.98;font-size:37px;margin-top:6px;max-width:3.9in}
-.front h1 span{display:block}
-.front h1 .c{font-family:var(--reassure);font-style:italic;font-weight:400;letter-spacing:-.02em;line-height:1.08;color:var(--beacon);margin-top:.1em}
-.front .lede{font-size:10.5px;line-height:1.5;color:rgba(247,245,240,.84);max-width:3.7in;margin-top:11px}
-.front .qr{position:absolute;right:.36in;top:.3in;text-align:center}
-.front .qr img{width:1.12in;height:1.12in;display:block;background:var(--paper);padding:5px;border-radius:7px}
-.front .qr b{display:block;font-family:var(--shout);font-weight:800;font-size:10px;letter-spacing:-.01em;margin-top:6px}
-.front .qr span{display:block;font-size:7.5px;color:rgba(247,245,240,.76)}
-.front .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(247,245,240,.22);
-  padding-top:6px;font-size:7.5px;color:rgba(247,245,240,.7);letter-spacing:.02em}
-.front .foot i{font-family:var(--reassure);font-size:10px;color:var(--beacon)}
+.front{background:var(--deep);color:var(--paper);padding:.26in .34in .22in}
+.front .shot{position:absolute;inset:0;background:url(img/shoreline.jpg) center 96%/cover}
+.front .shot::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(18,34,43,.5) 0%,rgba(18,34,43,.1) 26%,rgba(18,34,43,.2) 50%,rgba(18,34,43,.88) 72%,#12222B 92%)}
+.front>*:not(.shot){position:relative}
+.front .lockup{font-size:10.5px;margin-top:.16in}
+.front h1{font-family:var(--shout);font-weight:800;font-size:35px;line-height:.97;letter-spacing:-.045em;margin-top:auto}
+.front .it{font-size:11.5px;line-height:1.36;color:var(--glow);margin-top:.09in;max-width:3.75in}
+.front .qr{position:absolute!important;right:.34in;bottom:.5in;text-align:center}
+.front .qr img{width:.98in;height:.98in;display:block;background:var(--paper);padding:.055in;border:2px solid var(--glow);border-radius:.1in}
+.front .qr b{display:block;font-family:var(--shout);font-weight:800;font-size:9px;margin-top:.05in}
+.front .foot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--glow);margin-top:.13in;padding-top:.07in;
+  font-size:6.6px;letter-spacing:.16em;text-transform:uppercase;color:var(--lite)}
+.front .foot .it{font-size:10px;letter-spacing:0;text-transform:none;color:var(--beacon);margin:0}
 
-.back{background:var(--paper);padding:.28in .34in .22in;display:grid;grid-template-columns:1fr 1.95in;gap:0 16px;grid-template-rows:1fr auto}
-.back .eyebrow{font-weight:600;font-size:6.8px;letter-spacing:.2em;text-transform:uppercase;color:var(--channel)}
-.back h2{font-family:var(--shout);font-weight:800;font-size:22px;letter-spacing:-.04em;line-height:1.02;margin-top:4px}
-.back h2 em{display:block;font-family:var(--reassure);font-weight:400;letter-spacing:-.02em;color:var(--channel)}
-.back .rows{margin-top:12px}
-.back .rows div{display:grid;grid-template-columns:.78in 1fr;gap:8px;padding:7px 0;border-top:1px solid var(--rule);font-size:9.3px;line-height:1.42}
-.back .rows b{font-family:var(--shout);font-weight:800;font-size:11px;letter-spacing:-.02em;line-height:1.15}
-.back .side{background:var(--tint);border-radius:8px;padding:12px 13px;font-size:9px;line-height:1.45;align-self:start}
-.back .side h3{font-family:var(--shout);font-weight:800;font-size:11.5px;letter-spacing:-.02em;margin:3px 0 5px}
-.back .side .p{font-family:var(--shout);font-weight:800;font-size:15px;letter-spacing:-.03em;line-height:1.1}
-.back .side p{margin-top:5px}
-.back .side .call{border-top:1px solid var(--rule);margin-top:7px;padding-top:6px}
-.back .side .call b{font-family:var(--shout);font-weight:800;font-size:10px;display:block}
-.back .foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--rule);
-  padding-top:5px;margin-top:8px;font-size:7.5px;color:var(--dim);letter-spacing:.02em}
+.back{background:var(--deep);color:var(--paper);padding:.24in .3in .18in}
+.back .head{display:flex;justify-content:space-between;align-items:flex-end;gap:.2in;margin-top:.15in}
+.back h2{font-family:var(--shout);font-weight:800;font-size:25px;letter-spacing:-.045em;line-height:1}
+.back .pills{font-size:7.6px;gap:.05in}
+.back .pill{border-width:1.2px;border-radius:.06in;padding:.03in .07in}
+.back .panel{border-radius:.12in;padding:.19in .2in .18in;margin-top:.16in}
+.back .dashes{gap:.1in}
+.back .dashes>div{gap:.1in;font-size:9.8px;line-height:1.4}
+.back .dashes i{width:.18in;height:.06in;margin-top:.055in}
+.back .call{display:flex;justify-content:space-between;align-items:flex-end;gap:.2in;margin-top:auto}
+.back .call .eyebrow{font-size:6.4px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--glow)}
+.back .call h3{font-family:var(--shout);font-weight:800;font-size:18.5px;letter-spacing:-.04em;line-height:1.05;margin-top:.03in}
+.back .call p{font-size:9px;line-height:1.45;color:var(--lite);max-width:3.5in;margin-top:.04in}
+.back .price{text-align:right;flex:none}
+.back .price b{display:block;font-family:var(--shout);font-weight:800;font-size:27px;letter-spacing:-.04em;line-height:1;color:var(--beacon)}
+.back .price span{display:block;font-family:var(--reassure);font-style:italic;font-size:9.4px;color:var(--glow);margin-top:.03in;max-width:1.7in;margin-left:auto;line-height:1.3}
+.back .foot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--glow);margin-top:.1in;padding-top:.06in;
+  font-size:6.4px;letter-spacing:.14em;text-transform:uppercase;color:var(--lite)}
 </style></head><body>
 <script>
 (function(){
@@ -68,28 +67,29 @@ body.twoup .card{outline:.5px solid rgba(18,34,43,.25)}
   var tag = (q.get('tag') || 'postcard').replace(/[^a-z0-9_.-]/gi,'');
   var twoup = q.get('sheet') === '2up';
   document.body.className = twoup ? 'twoup' : 'single';
-  var front = '<div class="card front">' +
-    '<div><div class="wm">Soundline</div><div class="where">School · North Shore, Long Island</div></div>' +
-    '<p class="kicker">A new private middle school · Grades 6–8 · Opening September 2027</p>' +
-    '<h1><span>A new middle school.</span><span class="c">Not school as usual.</span></h1>' +
-    '<p class="lede">Two hours of math, reading and writing every morning, at your child’s own level. Then classes, labs and real projects. Ten to twelve students in a grade, and every adult knows your kid.</p>' +
-    '<div class="qr"><img src="qr/talk-' + tag + '.svg" alt="QR code"><b>Ask for a call</b><span>soundlineschool.com/talk</span></div>' +
-    '<div class="foot"><span>soundlineschool.com · hello@soundlineschool.com</span><i>Depth with direction.</i></div>' +
+  var MARK = '<svg viewBox="0 0 160 160" aria-hidden="true"><path d="M80 24 L88 56 L120 64 L88 72 L80 104 L72 72 L40 64 L72 56 Z" fill="#F2C14E" stroke="#F7F5F0" stroke-width="7" stroke-linejoin="round"/><path d="M44 24 L52 32 M116 24 L108 32 M80 6 V12" stroke="#F7F5F0" stroke-width="6" stroke-linecap="round"/><path d="M12 122 H148" stroke="#F7F5F0" stroke-width="9" stroke-linecap="round"/><path d="M14 144 C28 134, 40 154, 54 144 S80 134, 94 144 S120 154, 134 144 L146 136" stroke="#7FE0C9" stroke-width="8" stroke-linecap="round" fill="none"/></svg>';
+  var BARS = '<div class="bars"><i></i><i></i><i></i><i></i><i></i></div>';
+  var front = '<div class="card front"><div class="shot"></div>' + BARS +
+    '<div class="lockup">' + MARK + '<div><b>Soundline</b><small>School · North Shore, Long Island</small></div></div>' +
+    '<h1>A new middle school.<br><span class="gold">Not school as usual.</span></h1>' +
+    '<p class="it">Two hours of math, reading and writing every morning. Then classes, labs and real projects. Every adult knows your kid.</p>' +
+    '<div class="qr"><img src="qr/talk-' + tag + '.svg" alt="QR code"><b>Ask for a call</b></div>' +
+    '<div class="foot"><span>Grades 6–8 · Opening September 2027</span><span class="it">Depth with direction.</span></div>' +
     '</div>';
-  var back = '<div class="card back">' +
-    '<div><p class="eyebrow">For parents of fifth, sixth and seventh graders</p>' +
-    '<h2>You know your kid.<em>School should too.</em></h2>' +
-    '<div class="rows">' +
-      '<div><b>Morning</b><span>8:30 to 10:30. Math, reading and writing, with a guide at the table. A kid who is ahead moves ahead. A kid who is behind gets caught up.</span></div>' +
-      '<div><b>The rest of the day</b><span>To 3:00. Science lab, history, books, art and music, and a long project made for a real person in town.</span></div>' +
-      '<div><b>Every six weeks</b><span>Your child finishes the project, stands up and explains it. No slides.</span></div>' +
-      '<div><b>For three years</b><span>The same adult looks out for your child, sixth grade through eighth.</span></div>' +
+  var back = '<div class="card back">' + BARS +
+    '<div class="head"><h2>You know your kid.<br><span class="gold">School should too.</span></h2>' +
+    '<div class="pills"><span class="pill">Grades 6–8</span><span class="pill">North Shore</span><span class="pill">Opens September 2027</span></div></div>' +
+    '<div class="panel"><div class="dashes">' +
+      '<div><i></i><span><b>Each child works at their own level.</b> Math, reading and writing every morning, with a guide at the table.</span></div>' +
+      '<div><i></i><span><b>A kid who is ready moves on.</b> A kid who is behind gets caught up. Nobody waits.</span></div>' +
+      '<div><i></i><span><b>Every adult knows your kid.</b> Ten to twelve students in a grade. One adult stays with your child for three years.</span></div>' +
+      '<div><i></i><span><b>They show what they made, out loud.</b> Every six weeks they finish a real project and explain it.</span></div>' +
     '</div></div>' +
-    '<div class="side"><p class="eyebrow">What it costs</p><h3>Every price is published.</h3>' +
-      '<div class="p">$1,350 a month</div>' +
-      '<p>for Founding Families, the first families to join. They keep that price through twelfth grade. The regular price is $1,500. Three days a week for homeschooling families is $810.</p>' +
-      '<div class="call"><b>Call us.</b>Twenty minutes on the phone about your child. Nothing to decide on the call.<b style="margin-top:3px">soundlineschool.com/talk</b></div></div>' +
-    '<div class="foot"><span>Soundline School · North Shore, Long Island · most likely in Port Jefferson Station</span><span>hello@soundlineschool.com</span></div>' +
+    '<div class="call"><div><p class="eyebrow">How to start · Nothing to decide on the call</p>' +
+      '<h3>Ask for a call. <span class="gold">soundlineschool.com/talk</span></h3>' +
+      '<p>Twenty minutes on the phone about your child. Homeschooling families can come three days a week for $810.</p></div>' +
+      '<div class="price"><b>$1,350</b><span>a month for Founding Families, kept through twelfth grade. Regular price $1,500.</span></div></div>' +
+    '<div class="foot"><span>soundlineschool.com · hello@soundlineschool.com</span><span>Most likely in Port Jefferson Station</span></div>' +
     '</div>';
   var sheets = twoup
     ? '<div class="sheet">' + front + front + '</div><div class="sheet">' + back + back + '</div>'

@@ -1,0 +1,65 @@
+/* The look of "A Day at Soundline" and of the colour-bar flyer, shared by the flyers,
+   the postcard and the booklet in print/. Deep ground, five colour bars, a cream panel
+   with colour-dashed lines, outlined pills, photographs that fade into the ground,
+   hairline rules and large numerals. Each piece adds only its own layout. */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--deep:#12222B;--channel:#1B4B6E;--paper:#F7F5F0;--beacon:#F2C14E;--glow:#7FE0C9;
+  --sky:#5FB4E6;--ember:#FF8A47;--making:#FF5A7A;--tint:#F6E7CB;
+  --dim:rgba(18,34,43,.74);--rule:rgba(18,34,43,.18);--lite:rgba(247,245,240,.82);
+  --shout:'Bricolage Grotesque',Arial,sans-serif;--read:'Instrument Sans',Arial,sans-serif;--reassure:'Newsreader',Georgia,serif}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:var(--read);color:var(--deep)}
+.lockup{display:flex;align-items:center;gap:.6em;line-height:1}
+.lockup svg{width:2.3em;height:2.3em;flex:none}
+.lockup b{font-family:var(--shout);font-weight:800;font-size:1.25em;letter-spacing:.01em;text-transform:uppercase;display:block}
+.lockup small{display:block;font-size:.5em;letter-spacing:.2em;text-transform:uppercase;opacity:.72;margin-top:.45em;font-weight:500}
+.bars{display:grid;grid-template-columns:repeat(5,1fr);gap:.07in}
+.bars i{display:block;height:.11in;border-radius:.06in}
+.bars i:nth-child(1){background:var(--sky)}.bars i:nth-child(2){background:var(--glow)}.bars i:nth-child(3){background:var(--beacon)}
+.bars i:nth-child(4){background:var(--ember)}.bars i:nth-child(5){background:var(--making)}
+.pills{display:flex;flex-wrap:wrap;gap:.08in;justify-content:flex-end}
+.pill{border:2px solid var(--glow);border-radius:.1in;padding:.055in .13in;font-family:var(--shout);font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.panel{background:var(--paper);color:var(--deep);border-radius:.19in}
+.dashes{display:grid}
+.dashes>div{display:grid;grid-template-columns:auto 1fr;align-items:start}
+.dashes i{display:block;border-radius:99px}
+.dashes>div:nth-child(1) i{background:var(--sky)}.dashes>div:nth-child(2) i{background:var(--glow)}
+.dashes>div:nth-child(3) i{background:var(--beacon)}.dashes>div:nth-child(4) i{background:var(--making)}
+.dashes>div:nth-child(5) i{background:var(--ember)}.dashes>div:nth-child(6) i{background:var(--channel)}
+.dashes b{font-weight:600}
+.gold{color:var(--beacon)}
+.it{font-family:var(--reassure);font-style:italic;font-weight:400}
+.credit{font-size:.62em;letter-spacing:.02em;opacity:.7}
+
+/* ---- the letter flyers ---- */
+body.flyer{width:8.5in;height:11in;overflow:hidden;background:var(--deep);color:var(--paper);position:relative;
+  display:flex;flex-direction:column;padding:.52in .66in 0;font-size:15px;line-height:1.45}
+.flyer .top{display:flex;justify-content:space-between;align-items:flex-start;gap:.3in;margin-top:.36in}
+.flyer h1{font-family:var(--shout);font-weight:800;font-size:59px;line-height:.97;letter-spacing:-.045em;max-width:5.1in}
+.flyer .lockup{font-size:17px;margin-top:.08in;white-space:nowrap}
+.flyer .mid{display:flex;justify-content:space-between;align-items:flex-start;gap:.3in;margin-top:.3in}
+.flyer .mid .it{font-size:20.5px;line-height:1.36;color:var(--glow);max-width:4.4in}
+.flyer .pills{max-width:2.7in;font-size:14.5px}
+.flyer .panel{padding:.32in .36in .3in;margin-top:.3in}
+.flyer .panel h2{font-family:var(--shout);font-weight:800;font-size:29px;letter-spacing:-.04em;line-height:1;margin-bottom:.17in}
+.flyer .dashes{gap:.13in}
+.flyer .dashes>div{gap:.16in;font-size:15.5px;line-height:1.42}
+.flyer .dashes i{width:.27in;height:.085in;margin-top:.085in}
+.flyer .panel .fine{font-size:11.5px;font-weight:600;color:var(--channel);margin-top:.17in}
+.flyer .line{font-family:var(--reassure);font-style:italic;font-size:20px;color:var(--glow);text-align:center;margin-top:.26in}
+.flyer .call{display:flex;justify-content:space-between;align-items:flex-end;gap:.3in;margin-top:auto;padding-top:.2in}
+.flyer .call .eyebrow{font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--glow)}
+.flyer .call h2{font-family:var(--shout);font-weight:800;font-size:38px;letter-spacing:-.04em;line-height:1.04;margin-top:.07in}
+.flyer .call p{font-size:14px;line-height:1.5;color:var(--lite);max-width:5.2in;margin-top:.1in}
+.flyer .qr{text-align:center;flex:none}
+.flyer .qr img{width:1.34in;height:1.34in;display:block;background:var(--paper);padding:.09in;border:3px solid var(--glow);border-radius:.15in;margin:0 auto}
+.flyer .qr b{display:block;font-family:var(--shout);font-weight:800;font-size:14px;margin-top:.08in}
+.flyer .qr span{display:block;font-size:10.5px;color:var(--lite);margin-top:.02in}
+.flyer .foot{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px solid var(--glow);
+  margin-top:.24in;padding:.13in 0 .34in;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--lite)}
+.flyer .foot .it{font-size:15px;letter-spacing:0;text-transform:none;color:var(--beacon)}
+/* a photograph across the top, fading into the ground */
+.flyer .shot{position:absolute;left:0;right:0;top:0;background-size:cover}
+.flyer .shot::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(18,34,43,.5) 0%,rgba(18,34,43,.12) 26%,rgba(18,34,43,.5) 62%,rgba(18,34,43,.94) 88%,#12222B 100%)}
+.flyer .over{position:relative}

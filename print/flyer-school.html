@@ -4,99 +4,59 @@
   Print: node tools/flyers.js           -> print/Soundline-Flyer-School.pdf
          node tools/flyers.js library   -> print/flyers/Soundline-Flyer-School-library.pdf (QR tagged for that wall)
 
-  Style and wording follow the family packet (print/packet.html). Every fact
-  must match the live site. There are no dated events on this sheet: the one
+  The look is the colour-bar flyer from October (day.css): deep ground, five bars, a cream
+  panel with colour-dashed lines, outlined pills. The wording is the site's plain language,
+  and every fact must match the live site. There are no dated events on this sheet: the one
   thing it asks a family to do is ask for a call.
-  QR points at the call page: print/qr/talk-<tag>.svg, from
-  python3 tools/qr.py --path /talk/ <tag>.
+  QR points at the call page: print/qr/talk-<tag>.svg, from python3 tools/qr.py --path /talk/ <tag>.
 -->
 <html lang="en"><head><meta charset="utf-8">
 <title>Soundline School — flyer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
-<style>
-@page{size:Letter;margin:0}
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--deep:#12222B;--channel:#1B4B6E;--paper:#F7F5F0;--beacon:#F2C14E;--glow:#7FE0C9;--tint:#F6E7CB;
-  --dim:rgba(18,34,43,.74);--rule:rgba(18,34,43,.15);
-  --shout:'Bricolage Grotesque',Arial,sans-serif;--read:'Instrument Sans',Arial,sans-serif;--reassure:'Newsreader',Georgia,serif}
-html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{width:8.5in;height:11in;overflow:hidden;font-family:var(--read);color:var(--deep);background:var(--paper);
-  font-size:12px;line-height:1.5;display:flex;flex-direction:column}
-.top{background:var(--deep);color:var(--paper);padding:.55in .8in .42in}
-.wm{font-family:var(--shout);font-weight:800;font-size:25px;letter-spacing:.01em;text-transform:uppercase;line-height:1}
-.where{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(247,245,240,.6);margin-top:5px}
-.kicker{font-size:12px;color:var(--glow);margin:.32in 0 9px}
-h1{font-family:var(--shout);font-weight:800;letter-spacing:-.045em;line-height:.98;font-size:51px;max-width:16ch}
-h1 span{display:block}
-h1 .c{font-family:var(--reassure);font-style:italic;font-weight:400;letter-spacing:-.02em;line-height:1.08;color:var(--beacon);margin-top:.12em}
-.lede{font-size:14.5px;line-height:1.5;color:rgba(247,245,240,.84);max-width:56ch;margin-top:14px}
-.main{flex:1;padding:.3in .8in 0;display:flex;flex-direction:column;gap:14px}
-.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.card{background:#fff;border:1px solid var(--rule);border-radius:9px;padding:13px 14px}
-.num{font-family:var(--shout);font-weight:800;font-size:25px;letter-spacing:-.03em;line-height:1}
-.say{font-family:var(--reassure);font-style:italic;font-size:13.5px;color:var(--channel);line-height:1.35;margin:4px 0 6px}
-.card p{font-size:11.5px;line-height:1.48}
-.cols2{display:grid;grid-template-columns:1.08fr 1fr;gap:14px;align-items:stretch}
-.eyebrow{font-weight:600;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--channel)}
-.hi{background:var(--tint);border-radius:9px;padding:14px 16px}
-.hi h2,.band h2{font-family:var(--shout);font-weight:800;letter-spacing:-.035em;line-height:1.08;font-size:19px;margin:5px 0 8px}
-.price{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;align-items:baseline;margin-bottom:8px}
-.price b{font-family:var(--shout);font-weight:800;font-size:22px;letter-spacing:-.03em;line-height:1.1}
-.price span{font-size:11.5px;color:var(--dim)}
-.hi p{font-size:11.5px;line-height:1.48}
-.band{background:var(--deep);color:var(--paper);border-radius:11px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
-.band .eyebrow{color:var(--beacon)}
-.band p{font-size:11.5px;line-height:1.48;color:rgba(247,245,240,.86)}
-.band .u{font-family:var(--shout);font-weight:800;font-size:14px;letter-spacing:-.01em;color:var(--paper);display:block;margin-top:8px}
-.qr{background:var(--paper);padding:7px;border-radius:8px}
-.qr img{width:1.2in;height:1.2in;display:block}
-.foot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--rule);
-  margin:auto .8in 0;padding:9px 0 .42in;font-size:9.5px;color:var(--dim);letter-spacing:.02em}
-.foot i{font-family:var(--reassure);font-size:12px;color:var(--channel)}
-</style></head><body>
-
+<link rel="stylesheet" href="day.css">
+<style>@page{size:Letter;margin:0}
+.flyer h1{font-size:55px}
+.flyer .top{margin-top:.28in}
+.flyer .mid{margin-top:.2in}
+.flyer .panel{margin-top:.22in;padding:.26in .34in .24in}
+.flyer .panel h2{font-size:27px;margin-bottom:.13in}
+.flyer .dashes{gap:.1in}
+.flyer .dashes>div{font-size:14.5px}
+.flyer .line{font-size:18.5px;margin-top:.17in}
+.flyer .call h2{font-size:34px}
+</style></head>
+<body class="flyer">
+<div class="bars"><i></i><i></i><i></i><i></i><i></i></div>
 <div class="top">
-  <div class="wm">Soundline</div>
-  <div class="where">School · North Shore, Long Island</div>
-  <p class="kicker">A new private middle school · Grades 6–8 · Opening September 2027</p>
-  <h1><span>Soundline School is a new middle school.</span><span class="c">And it is not school as usual.</span></h1>
-  <p class="lede">Every morning there are two hours of math, reading and writing, at your child’s own level. The rest of the day is classes, labs and real projects. Every adult in the building knows your kid.</p>
+  <h1>A new middle school. <span class="gold">Not school as usual.</span></h1>
+  <div class="lockup"><svg viewBox="0 0 160 160" aria-hidden="true"><path d="M80 24 L88 56 L120 64 L88 72 L80 104 L72 72 L40 64 L72 56 Z" fill="#F2C14E" stroke="#F7F5F0" stroke-width="7" stroke-linejoin="round"/><path d="M44 24 L52 32 M116 24 L108 32 M80 6 V12" stroke="#F7F5F0" stroke-width="6" stroke-linecap="round"/><path d="M12 122 H148" stroke="#F7F5F0" stroke-width="9" stroke-linecap="round"/><path d="M14 144 C28 134, 40 154, 54 144 S80 134, 94 144 S120 154, 134 144 L146 136" stroke="#7FE0C9" stroke-width="8" stroke-linecap="round" fill="none"/></svg><div><b>Soundline</b><small>School · North Shore</small></div></div>
 </div>
-
-<div class="main">
-  <div class="cols3">
-    <div class="card"><div class="num">2 hours</div><p class="say">of math, reading and writing, every morning</p><p>Each child works at their own level, with a guide (our word for a teacher) at the table. A kid who is ahead moves ahead. A kid who is behind gets caught up.</p></div>
-    <div class="card"><div class="num">4 hours</div><p class="say">of classes, labs and projects, every day</p><p>Science lab, history, books, art and music. Every six weeks your child finishes a real project and shows it to the people it was made for.</p></div>
-    <div class="card"><div class="num">Every adult</div><p class="say">knows your kid</p><p>There are ten to twelve students in a grade. One adult stays with your child for all three years, and knows what they are good at and what is hard for them.</p></div>
-  </div>
-
-  <div class="cols2">
-    <div class="hi">
-      <p class="eyebrow">What it costs</p>
-      <h2>Every price is published.</h2>
-      <div class="price">
-        <b>$1,350</b><span>a month for Founding Families, the first families to join. Five days a week.</span>
-        <b>$1,500</b><span>a month, the regular price. Paid over twelve months.</span>
-      </div>
-      <p>Founding Families keep their price through twelfth grade. Homeschooling families can come three days a week for $810 a month. There is no materials fee and no application fee.</p>
-    </div>
-    <div class="band">
-      <div>
-        <p class="eyebrow">How to start</p>
-        <h2>Call us.</h2>
-        <p>Twenty minutes on the phone about your child. Ask anything, including about money. There is nothing to decide on the call.</p>
-        <span class="u">soundlineschool.com/talk</span>
-        <p>hello@soundlineschool.com</p>
-      </div>
-      <div class="qr"><img id="qr" src="qr/talk-flyer.svg" alt="QR code"></div>
-    </div>
-  </div>
+<div class="mid">
+  <p class="it">Two hours of math, reading and writing every morning. Then classes, labs and real projects.</p>
+  <div class="pills"><span class="pill">Grades 6–8</span><span class="pill">North Shore</span><span class="pill">Opens September 2027</span></div>
 </div>
-
-<div class="foot"><span>Soundline School · North Shore, Long Island · most likely in Port Jefferson Station · soundlineschool.com</span><i>Depth with direction.</i></div>
-
+<div class="panel">
+  <h2>Here’s how.</h2>
+  <div class="dashes">
+    <div><i></i><span><b>Each child works at their own level.</b> Math, reading and writing every morning, hands-on, with a guide at the table. A guide is our word for a teacher.</span></div>
+    <div><i></i><span><b>A kid who is ready moves on.</b> A kid who is behind gets caught up. Nobody waits, and nobody gets left.</span></div>
+    <div><i></i><span><b>Every adult knows your kid.</b> Ten to twelve students in a grade. One adult stays with your child for all three years.</span></div>
+    <div><i></i><span><b>They show what they made, out loud.</b> Every six weeks they finish a real project for a real person in town, and stand up and explain it.</span></div>
+  </div>
+  <p class="fine">A full school day, 8:30 to 3:00, five days a week · After school until 5:30 · Three days a week for homeschooling families</p>
+</div>
+<p class="line">Science lab, history, books, art and music. Taught by a person, never by an app.</p>
+<div class="call">
+  <div>
+    <p class="eyebrow">How to start · Nothing to decide on the call</p>
+    <h2>Ask for a call.<br><span class="gold">soundlineschool.com/talk</span></h2>
+    <p>Twenty minutes on the phone about your child. It is $1,350 a month for Founding Families, the first families to join, and they keep that price through twelfth grade. The regular price is $1,500.</p>
+  </div>
+  <div class="qr"><img id="qr" src="qr/talk-flyer.svg" alt="QR code"><b>Scan to ask</b><span>or hello@soundlineschool.com</span></div>
+</div>
+<div class="foot"><span class="it">Depth with direction.</span><span>soundlineschool.com · hello@soundlineschool.com</span></div>
 <script>
-(function(){ var tag=(new URLSearchParams(location.search).get('tag')||'flyer').replace(/[^a-z0-9_.-]/gi,''); document.getElementById('qr').src='qr/talk-'+tag+'.svg'; })();
+(function(){ var tag=(new URLSearchParams(location.search).get("tag")||"flyer").replace(/[^a-z0-9_.-]/gi,""); document.getElementById("qr").src="qr/talk-"+tag+".svg"; })();
 </script>
 </body></html>
