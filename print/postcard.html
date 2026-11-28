@@ -58,7 +58,8 @@ body.twoup .card{outline:.5px solid rgba(18,34,43,.25)}
   document.body.className = twoup ? 'twoup' : 'single';
   var M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function p(s){ var a = s.split('-'); return new Date(+a[0], +a[1]-1, +a[2]); }
-  var dates = (window.BUILDS || []).map(function(b){
+  var today = new Date(); today.setHours(0,0,0,0);
+  var dates = (window.BUILDS || []).filter(function(b){ return p(b.end || b.date) >= today; }).map(function(b){
     var d = p(b.date), l = M[d.getMonth()] + ' ' + d.getDate(); if (b.end) l += '–' + p(b.end).getDate();
     return '<div><b>' + l + '</b><span>' + b.title + '</span></div>';
   }).join('');

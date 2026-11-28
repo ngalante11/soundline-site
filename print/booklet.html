@@ -270,7 +270,8 @@ table{width:100%;border-collapse:collapse}
   var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function p(s){var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2]);}
   var el=document.getElementById('dates');
-  (window.BUILDS||[]).forEach(function(b){var d=p(b.date),l=M[d.getMonth()]+' '+d.getDate();if(b.end)l+='–'+p(b.end).getDate();
+  var today=new Date();today.setHours(0,0,0,0);
+  (window.BUILDS||[]).filter(function(b){return p(b.end||b.date)>=today;}).forEach(function(b){var d=p(b.date),l=M[d.getMonth()]+' '+d.getDate();if(b.end)l+='–'+p(b.end).getDate();
     var r=document.createElement('div');r.innerHTML='<b>'+l+'</b><span>'+b.title+'</span>';el.appendChild(r);});
 })();
 </script>
