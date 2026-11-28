@@ -270,12 +270,16 @@ const CARDS = {
     foot: ['$500 holds a seat. An independent agent keeps it.',
            'You get all of it back until we sign a lease.'],
   },
+  // December 12 is no longer an evening. It is a Saturday build from 10:00 to
+  // noon, and the information session is its last half hour (build/builds.js).
+  // The card says so: "Information night" would send a family to the wrong
+  // half of the day.
   s4dec: {
     track: 'shared',
     pillar: 'event',
-    head: ['Information night,', 'December 12.'],
-    foot: ['What Soundline is. What a day looks like.',
-           'Free and open to all.'],
+    head: ['Saturday, December 12.', 'Kids build.', 'Parents ask anything.'],
+    foot: ['Free. Ages 10 to 13. 10:00 to noon.',
+           'The last half hour is for parents.'],
   },
   s4jan: {
     track: 'shared',
