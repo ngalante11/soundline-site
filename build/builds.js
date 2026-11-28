@@ -2,6 +2,11 @@
    print/, so a date is changed in exactly one place. Past dates drop off the page by
    themselves. `place` is what families see; "with your confirmation" until a room is booked.
    Dates are ISO so the page can compare them; `end` marks a multi-day run. */
+/* 28 Nov 2026: the winter dates are paused; no rooms were booked. The list below is kept to restore.
+   An empty list makes /build/ say dates are coming, and makes the flyers, booklet and postcard print without dates. */
+var BUILDS = [];
+
+/*
 var BUILDS = [
   { date: '2026-11-21', title: 'Instrument lab', time: '10:00 to 11:30', place: 'Address with your confirmation',
     note: 'Build an instrument that plays, out of things that were going to be thrown away. Then explain to the grown-ups why it works.' },
@@ -16,3 +21,4 @@ var BUILDS = [
   { date: '2027-01-09', title: 'Bring a friend', time: '10:00 to 11:30', place: 'Address with your confirmation',
     note: 'Everyone who has come before brings one person whose kid they’d want in the room with theirs. The last build before founding seats are allocated.' }
 ];
+*/
